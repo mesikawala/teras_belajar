@@ -1,0 +1,29 @@
+{
+  "name": "teras-belajar-admin",
+  "version": "0.1.0",
+  "private": true,
+  "engines": {
+    "node": ">=20.9.0"
+  },
+  "scripts": {
+    "dev": "next dev --webpack",
+    "build": "next build --webpack",
+    "start": "next start",
+    "typecheck": "tsc --noEmit",
+    "create-admin": "node scripts/create-admin.cjs"
+  },
+  "dependencies": {
+    "@next/swc-wasm-nodejs": "16.5.3",
+    "@types/pg": "^8.23.1",
+    "next": "16.5.3",
+    "pg": "^8.23.1",
+    "react": "19.2.0",
+    "react-dom": "19.2.0"
+  },
+  "devDependencies": {
+    "@types/node": "22.10.2",
+    "@types/react": "19.2.7",
+    "@types/react-dom": "19.2.3",
+    "typescript": "5.7.2"
+  }
+}
