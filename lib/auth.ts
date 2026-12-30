@@ -41,6 +41,12 @@ export async function createSession(accountId: string, remember: boolean) {
 }
 
 export async function getCurrentAccount(): Promise<AuthAccount | null> {
+  if (!process.env.DATABASE_URL) {
+    const demoToken = (await cookies()).get("teras_demo_session")?.value;
+    return demoToken === "demo-admin-session"
+      ? { id: "demo-admin", username: "admin", accountType: "ADMIN" }
+      : null;
+  }
   const token = (await cookies()).get(SESSION_COOKIE)?.value;
   if (!token) return null;
   const { rows } = await db.query(
@@ -55,6 +61,7 @@ export async function getCurrentAccount(): Promise<AuthAccount | null> {
 
 export async function deleteCurrentSession() {
   const jar = await cookies();
+  jar.delete("teras_demo_session");
   const token = jar.get(SESSION_COOKIE)?.value;
   if (token) await db.query("DELETE FROM auth_sessions WHERE token_hash = $1", [hashSessionToken(token)]);
   jar.delete(SESSION_COOKIE);
