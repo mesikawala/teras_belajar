@@ -27,22 +27,5 @@ export async function GET() {
 }
 
 export async function POST(request: Request) {
-  const account = await requireAdminApi();
-  if (account instanceof Response) return account;
-  const body = await request.json().catch(() => null);
-  if (!body || typeof body.name !== "string" || !body.name.trim()) {
-    return Response.json({ error: "Nama anggota wajib diisi." }, { status: 400 });
-  }
-  try {
-    const result = await db.query(
-      `INSERT INTO member_profiles(full_name, email, phone, membership_status, joined_at)
-       VALUES ($1, NULLIF($2, ''), NULLIF($3, ''), $4, CURRENT_DATE) RETURNING id`,
-      [body.name.trim(), (body.email ?? "").trim(), (body.phone ?? "").trim(), statusToDb[body.status] ?? "ACTIVE"],
-    );
-    const { rows } = await db.query(`${selectMembers} WHERE id = $1`, [result.rows[0].id]);
-    return Response.json(rows[0], { status: 201 });
-  } catch (error) {
-    console.error("POST /api/members failed", error);
-    return Response.json({ error: "Gagal menyimpan anggota." }, { status: 500 });
-  }
+  return Response.json({ error: "Anggota mendaftar sendiri melalui halaman pendaftaran." }, { status: 403 });
 }

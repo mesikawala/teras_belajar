@@ -2,6 +2,7 @@
 
 import { FormEvent, useState } from "react";
 import { useRouter } from "next/navigation";
+import Link from "next/link";
 
 export default function LoginPage() {
   const router = useRouter();
@@ -47,6 +48,7 @@ export default function LoginPage() {
         <button className="signin-submit" type="submit" disabled={busy}>{busy ? "Memeriksa..." : "Masuk"}</button>
       </form>
       <p className="signin-secure"><span aria-hidden="true">♢</span> Sesi login disimpan dengan aman di browser.</p>
+      <p className="signin-secure">Belum menjadi anggota? <Link href="/daftar">Daftar mandiri</Link></p>
     </section>
     <footer className="signin-footer">TERAS BELAJAR <i/> PANEL ADMIN</footer>
   </main>;
