@@ -5,12 +5,14 @@ DROP TABLE IF EXISTS organization_units;
 
 CREATE TABLE IF NOT EXISTS accounts (
     id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
-    username varchar(80) NOT NULL UNIQUE,
+    username varchar(254) NOT NULL UNIQUE,
     password_hash text NOT NULL,
     account_type varchar(16) NOT NULL CHECK (account_type IN ('ADMIN', 'MEMBER')),
     created_at timestamptz NOT NULL DEFAULT now(),
     updated_at timestamptz NOT NULL DEFAULT now()
 );
+
+ALTER TABLE accounts ALTER COLUMN username TYPE varchar(254);
 
 CREATE TABLE IF NOT EXISTS auth_sessions (
     id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
